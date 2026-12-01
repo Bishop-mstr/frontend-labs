@@ -3,8 +3,10 @@ import Light from './Light'
 import StatsBar from './StatsBar'
 import './TrafficLights.css'
 
+const CYCLE = ['red', 'yellow', 'green', 'yellow']
+
 function TrafficLights({ orientation = 'vertical' }) {
-  const [currentSignal, setCurrentSignal] = useState('red')
+  const [phaseIndex, setPhaseIndex] = useState(0)
   const [clicks, setClicks] = useState({
     red: 0,
     yellow: 0,
@@ -12,6 +14,7 @@ function TrafficLights({ orientation = 'vertical' }) {
   })
   const [currentOrientation, setCurrentOrientation] = useState(orientation)
 
+  const currentSignal = CYCLE[phaseIndex]
   const directionClass = currentOrientation === 'horizontal' ? 'horizontal' : 'vertical'
   const totalClicks = clicks.red + clicks.yellow + clicks.green
   const orientationLabel =
@@ -20,7 +23,7 @@ function TrafficLights({ orientation = 'vertical' }) {
       : 'Горизонтальна орієнтація'
 
   function handleSelect(color) {
-    setCurrentSignal(color)
+    setPhaseIndex(CYCLE.indexOf(color))
     setClicks((prev) => ({
       ...prev,
       [color]: prev[color] + 1,
