@@ -5,10 +5,19 @@ function StatsBar({
   clicks,
   totalClicks,
   orientationLabel,
+  isAutomatic,
+  onStart,
+  onStop,
   onToggleOrientation,
 }) {
+  const modeLabel = isAutomatic ? 'Автоматичний' : 'Ручний'
+
   return (
     <div className="stats-bar">
+      <div className="stats-row">
+        <span>Режим:</span>
+        <strong>{modeLabel}</strong>
+      </div>
       <div className="stats-row">
         <span>Активний сигнал:</span>
         <strong>{currentSignal}</strong>
@@ -25,6 +34,24 @@ function StatsBar({
       <div className="stats-row">
         <span>Усього натискань:</span>
         <strong>{totalClicks}</strong>
+      </div>
+      <div className="stats-actions">
+        <button
+          type="button"
+          className="stats-toggle-btn"
+          onClick={onStart}
+          disabled={isAutomatic}
+        >
+          Запустити
+        </button>
+        <button
+          type="button"
+          className="stats-toggle-btn"
+          onClick={onStop}
+          disabled={!isAutomatic}
+        >
+          Зупинити
+        </button>
       </div>
       <button
         type="button"
