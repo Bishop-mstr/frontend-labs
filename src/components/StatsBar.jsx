@@ -6,9 +6,13 @@ function StatsBar({
   totalClicks,
   orientationLabel,
   isAutomatic,
+  serverSignal,
+  saveStatus,
+  saveError,
   onStart,
   onStop,
   onToggleOrientation,
+  onSave,
   showStats = true,
   showControls = true,
 }) {
@@ -27,6 +31,10 @@ function StatsBar({
             <strong>{currentSignal}</strong>
           </div>
           <div className="stats-row">
+            <span>Сигнал на сервері:</span>
+            <strong>{serverSignal || '-'}</strong>
+          </div>
+          <div className="stats-row">
             <span>Орієнтація:</span>
             <strong>{orientationLabel}</strong>
           </div>
@@ -43,6 +51,10 @@ function StatsBar({
       )}
       {showControls && (
         <>
+          <div className="stats-row">
+            <span>На сервері збережено:</span>
+            <strong>{serverSignal || '-'}</strong>
+          </div>
           <div className="stats-actions">
             <button
               type="button"
@@ -68,6 +80,20 @@ function StatsBar({
           >
             Змінити орієнтацію
           </button>
+          <button
+            type="button"
+            className="stats-toggle-btn"
+            onClick={onSave}
+            disabled={saveStatus === 'loading'}
+          >
+            {saveStatus === 'loading' ? 'Збереження…' : 'Зберегти поточний сигнал'}
+          </button>
+          {saveStatus === 'success' && (
+            <p className="stats-status-ok">Збережено на сервері: {serverSignal}</p>
+          )}
+          {saveStatus === 'error' && (
+            <p className="stats-status-error">Помилка збереження: {saveError}</p>
+          )}
         </>
       )}
     </div>

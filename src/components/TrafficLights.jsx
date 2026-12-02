@@ -9,10 +9,14 @@ function TrafficLights({
   orientation,
   orientationLabel,
   isAutomatic,
+  serverSignal,
+  saveStatus,
+  saveError,
   onSelect,
   onStart,
   onStop,
   onToggleOrientation,
+  onSave,
 }) {
   const directionClass = orientation === 'horizontal' ? 'horizontal' : 'vertical'
 
@@ -24,9 +28,13 @@ function TrafficLights({
         totalClicks={totalClicks}
         orientationLabel={orientationLabel}
         isAutomatic={isAutomatic}
+        serverSignal={serverSignal}
+        saveStatus={saveStatus}
+        saveError={saveError}
         onStart={onStart}
         onStop={onStop}
         onToggleOrientation={onToggleOrientation}
+        onSave={onSave}
         showStats={false}
         showControls={true}
       />
