@@ -16,23 +16,21 @@ function StatsPage() {
 
   if (loadStatus === 'loading') {
     return (
-      <div>
-        <h1>Статистика</h1>
-        <p>Завантаження даних світлофора…</p>
+      <div role="status" className="alert alert-info max-w-xl mx-auto shadow-md">
+        <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+        <span>Завантажуємо статистику з сервера…</span>
       </div>
     )
   }
 
   if (loadStatus === 'error') {
     return (
-      <div>
-        <h1>Статистика</h1>
-        <p>Не вдалося завантажити збережений серверний стан: {loadError}</p>
-        <button
-          type="button"
-          className="stats-toggle-btn"
-          onClick={reloadTrafficLights}
-        >
+      <div role="alert" className="alert alert-error max-w-xl mx-auto shadow-md">
+        <div className="flex flex-1 flex-col gap-1">
+          <span className="font-semibold">Не вдалося завантажити дані.</span>
+          <span className="text-sm">{loadError}</span>
+        </div>
+        <button type="button" className="btn btn-sm btn-outline" onClick={reloadTrafficLights}>
           Повторити
         </button>
       </div>
@@ -40,8 +38,8 @@ function StatsPage() {
   }
 
   return (
-    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center' }}>
-      <h1>Статистика</h1>
+    <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+      <h1 className="text-2xl font-bold">Статистика світлофора</h1>
       <StatsBar
         currentSignal={currentSignal}
         clicks={clicks}
@@ -49,8 +47,6 @@ function StatsPage() {
         orientationLabel={orientationLabel}
         isAutomatic={isAutomatic}
         serverSignal={serverSignal}
-        showStats={true}
-        showControls={false}
       />
     </div>
   )

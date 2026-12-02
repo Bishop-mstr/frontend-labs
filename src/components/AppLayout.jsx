@@ -6,7 +6,11 @@ function NavItem({ to, end = false, children }) {
       to={to}
       end={end}
       className={({ isActive }) =>
-        `btn btn-sm btn-ghost ${isActive ? 'btn-active' : ''}`
+        `btn btn-sm ${
+          isActive
+            ? 'bg-slate-800 text-white border-slate-700'
+            : 'btn-ghost text-slate-300 hover:text-white hover:bg-slate-800/60'
+        }`
       }
     >
       {children}
@@ -16,15 +20,15 @@ function NavItem({ to, end = false, children }) {
 
 function AppLayout() {
   return (
-    <div className="min-h-dvh bg-base-200 text-base-content">
-      <header className="border-b border-base-300 bg-base-100">
+    <div className="min-h-dvh bg-slate-50 text-slate-900">
+      <header className="border-b border-slate-800 bg-slate-950">
         <div className="navbar mx-auto max-w-5xl px-4">
           <div className="flex-1">
-            <NavLink to="/" className="text-lg font-semibold">
+            <NavLink to="/" className="text-lg font-bold text-white tracking-wide">
               Світлофор
             </NavLink>
           </div>
-          <nav className="flex gap-1" aria-label="Основна навігація">
+          <nav className="flex gap-2" aria-label="Основна навігація">
             <NavItem to="/" end>
               Головна
             </NavItem>
@@ -44,4 +48,4 @@ function AppLayout() {
   )
 }
 
-export default AppLayout
+export default AppLayout  

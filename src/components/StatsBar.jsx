@@ -1,4 +1,8 @@
-import './StatsBar.css'
+const COLOR_NAMES = {
+  red: 'Червоний',
+  yellow: 'Жовтий',
+  green: 'Зелений',
+}
 
 function StatsBar({
   currentSignal,
@@ -7,95 +11,62 @@ function StatsBar({
   orientationLabel,
   isAutomatic,
   serverSignal,
-  saveStatus,
-  saveError,
-  onStart,
-  onStop,
-  onToggleOrientation,
-  onSave,
-  showStats = true,
-  showControls = true,
 }) {
   const modeLabel = isAutomatic ? 'Автоматичний' : 'Ручний'
 
   return (
-    <div className="stats-bar">
-      {showStats && (
-        <>
-          <div className="stats-row">
-            <span>Режим:</span>
-            <strong>{modeLabel}</strong>
+    <div className="flex flex-col gap-6 w-full max-w-4xl mx-auto">
+      <div className="stats stats-vertical lg:stats-horizontal shadow-sm bg-white border border-slate-200 w-full text-slate-800">
+        <div className="stat">
+          <div className="stat-title text-slate-500 font-medium">Режим</div>
+          <div className="stat-value text-xl font-bold mt-1">
+            <span className={`badge ${isAutomatic ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-200 text-slate-700 border-slate-300'}`}>
+              {modeLabel}
+            </span>
           </div>
-          <div className="stats-row">
-            <span>Активний сигнал:</span>
-            <strong>{currentSignal}</strong>
+          <div className="stat-desc text-xs text-slate-500 mt-1">{orientationLabel}</div>
+        </div>
+
+        <div className="stat">
+          <div className="stat-title text-slate-500 font-medium">Активний сигнал</div>
+          <div className="stat-value text-xl font-bold mt-1">
+            <span className="badge bg-slate-900 text-white font-semibold">
+              {COLOR_NAMES[currentSignal] || currentSignal}
+            </span>
           </div>
-          <div className="stats-row">
-            <span>Сигнал на сервері:</span>
-            <strong>{serverSignal || '-'}</strong>
+          <div className="stat-desc text-xs text-slate-500 mt-1">
+            На сервері: {serverSignal ? COLOR_NAMES[serverSignal] || serverSignal : '—'}
           </div>
-          <div className="stats-row">
-            <span>Орієнтація:</span>
-            <strong>{orientationLabel}</strong>
+        </div>
+
+        <div className="stat">
+          <div className="stat-title text-slate-500 font-medium">Усього натискань</div>
+          <div className="stat-value text-2xl font-black text-slate-900 mt-1">
+            {totalClicks}
           </div>
-          <div className="stats-counts">
-            <span>Red: {clicks.red}</span>
-            <span>Yellow: {clicks.yellow}</span>
-            <span>Green: {clicks.green}</span>
-          </div>
-          <div className="stats-row">
-            <span>Усього натискань:</span>
-            <strong>{totalClicks}</strong>
-          </div>
-        </>
-      )}
-      {showControls && (
-        <>
-          <div className="stats-row">
-            <span>На сервері збережено:</span>
-            <strong>{serverSignal || '-'}</strong>
-          </div>
-          <div className="stats-actions">
-            <button
-              type="button"
-              className="stats-toggle-btn"
-              onClick={onStart}
-              disabled={isAutomatic}
-            >
-              Запустити
-            </button>
-            <button
-              type="button"
-              className="stats-toggle-btn"
-              onClick={onStop}
-              disabled={!isAutomatic}
-            >
-              Зупинити
-            </button>
-          </div>
-          <button
-            type="button"
-            className="stats-toggle-btn"
-            onClick={onToggleOrientation}
-          >
-            Змінити орієнтацію
-          </button>
-          <button
-            type="button"
-            className="stats-toggle-btn"
-            onClick={onSave}
-            disabled={saveStatus === 'loading'}
-          >
-            {saveStatus === 'loading' ? 'Збереження…' : 'Зберегти поточний сигнал'}
-          </button>
-          {saveStatus === 'success' && (
-            <p className="stats-status-ok">Збережено на сервері: {serverSignal}</p>
-          )}
-          {saveStatus === 'error' && (
-            <p className="stats-status-error">Помилка збереження: {saveError}</p>
-          )}
-        </>
-      )}
+          <div className="stat-desc text-xs text-slate-500 mt-1">Сума ручних кліків</div>
+        </div>
+      </div>
+
+      <div className="stats stats-vertical sm:stats-horizontal shadow-sm bg-white border border-slate-200 w-full text-slate-800">
+        <div className="stat">
+          <div className="stat-title text-red-600 font-semibold">Червоний</div>
+          <div className="stat-value text-2xl font-bold text-slate-900">{clicks.red}</div>
+          <div className="stat-desc text-xs text-slate-500">натискань</div>
+        </div>
+
+        <div className="stat">
+          <div className="stat-title text-amber-600 font-semibold">Жовтий</div>
+          <div className="stat-value text-2xl font-bold text-slate-900">{clicks.yellow}</div>
+          <div className="stat-desc text-xs text-slate-500">натискань</div>
+        </div>
+
+        <div className="stat">
+          <div className="stat-title text-emerald-600 font-semibold">Зелений</div>
+          <div className="stat-value text-2xl font-bold text-slate-900">{clicks.green}</div>
+          <div className="stat-desc text-xs text-slate-500">натискань</div>
+        </div>
+      </div>
     </div>
   )
 }
