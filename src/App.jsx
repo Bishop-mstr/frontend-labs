@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router'
-import './App.css'
+//import './App.css'
 import AppLayout from './components/AppLayout'
 import HomePage from './pages/HomePage'
 import TrafficLightPage from './pages/TrafficLightPage'
