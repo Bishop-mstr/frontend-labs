@@ -1,3 +1,7 @@
+# Результат
+<img width="800" height="460" alt="ezgif com-video-to-gif-converter(2)" src="https://github.com/user-attachments/assets/14bfa14d-c76e-4e7a-a767-57857c51e74c" />
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
